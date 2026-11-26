@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech Day Week Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: Secretariat review deck for the EC, read on a laptop or projector
+   IDEA the school's own red-and-white programme booklet, one finding per page
+   PICTURE a live 3D model of Kwabotwe hill with the 13 car parks at true distance and shuttles to the gate
+   COLOUR white ground, Mfantsipim crimson, charcoal ink, soft rose-grey panels; green and amber only for status
+   TYPE Archivo 900 display + Source Sans 3 text
+   LAYOUT one slide per screen; cover splits text left, 3D right; phones stack */
+:root{color-scheme:light;--bg:#ffffff;--panel:#f8f4f4;--panel2:#f1e9ea;--line:#e7dcdd;--ink:#1d1517;--mute:#6c5f62;--red:#b3121c;--red2:#d0141f;--rose:#fbeced;--ok:#1d7a48;--warn:#b05c00}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,74px);font-weight:900}
+h2{font-size:clamp(26px,3.4vw,44px);font-weight:900}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(22px,3.6vw,52px) max(5vw,16px);display:flex;flex-direction:column;gap:clamp(14px,2vw,24px);position:relative;border-top:6px solid var(--red)}
+.slide>*{flex-shrink:0}
+.kick{color:var(--red);font-weight:700;font-size:15px}
+.lead{font-size:clamp(16px,1.6vw,20px);color:var(--mute);max-width:62ch}
+.rise{opacity:0;transform:translateY(16px)}
+.slide.in .rise{animation:up .65s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.in .rise:nth-child(2){animation-delay:.07s}.slide.in .rise:nth-child(3){animation-delay:.14s}.slide.in .rise:nth-child(4){animation-delay:.21s}.slide.in .rise:nth-child(5){animation-delay:.28s}.slide.in .rise:nth-child(6){animation-delay:.35s}
+@keyframes up{to{opacity:1;transform:none}}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;padding:0}
+.cover .txt{padding:clamp(22px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.cover h1 span{color:var(--red)}
+.cover .stage{position:relative;min-height:340px;background:linear-gradient(180deg,#fbf6f6,#f3ebec)}
+.cover .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig1{border-top:3px solid var(--red);padding-top:10px}
+.fig1 b{display:block;font:900 clamp(30px,3.8vw,50px)/1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.fig1 span{font-size:15px;color:var(--mute)}
+.spacer{flex:1}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:20px}
+.card.red{background:var(--red);border-color:var(--red);color:#fff}
+.card.red p{color:#ffe2e4}
+.tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;padding:3px 11px;border-radius:99px;white-space:nowrap}
+.t-ok{background:#e3f3ea;color:var(--ok)}
+.t-warn{background:#fdf0de;color:var(--warn)}
+.t-bad{background:var(--rose);color:var(--red)}
+.t-mute{background:var(--panel2);color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:48px;padding:7px 16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;text-align:left;line-height:1.2}
+.tab small{display:block;color:var(--mute);font-size:13px}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tab[aria-selected=true] small{color:#ffe2e4}
+.pop{animation:up .4s ease forwards}
+.day{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:24px}
+.times{list-style:none;margin:0;padding:0 0 0 18px;display:grid;gap:16px;border-left:2px solid var(--line);align-content:start}
+.times li{display:grid;grid-template-columns:4.4em 1fr;gap:10px;position:relative}
+.times li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--rose)}
+.times b{font:800 19px Archivo,sans-serif;color:var(--red);white-space:nowrap}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left;width:100%}
+.row .d{grid-column:1/3;color:var(--mute);display:none}
+.row[aria-expanded=true]{background:var(--panel)}
+.row[aria-expanded=true] .d{display:block}
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.map{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;flex:1 0 auto;min-height:420px}
+.stage3{position:relative;min-height:420px;border-radius:14px;overflow:hidden;background:#f6f0f0;border:1px solid var(--line);touch-action:pan-y}
+.stage3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.hint{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mute);pointer-events:none}
+.legend{position:absolute;right:14px;top:12px;display:grid;gap:4px;font-size:13px;color:var(--mute);pointer-events:none;background:rgba(255,255,255,.85);padding:8px 10px;border-radius:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.side{display:flex;flex-direction:column;gap:14px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp div{border-top:3px solid var(--line);padding-top:8px}
+.cmp div:last-child{border-color:var(--red)}
+.cmp b{display:block;font:900 24px/1.1 Archivo,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:4px 11px;border:1px solid var(--line);background:var(--bg);border-radius:99px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.src{font-size:13px;color:var(--mute)}
+.meter{display:grid;gap:14px}
+.mrow{display:grid;grid-template-columns:minmax(8em,12em) minmax(0,1fr) 7.5em;gap:14px;align-items:center}
+.mtrack{position:relative;height:26px;background:var(--panel2);border-radius:6px}
+.mfill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--red);width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.mfill.ok{background:var(--ok)}
+.mgoal{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.mval{font:800 16px Archivo,sans-serif;text-align:right;white-space:nowrap}
+.days5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:170px}
+.dcol{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:6px;height:100%;text-align:center}
+.dbar{background:var(--red);border-radius:6px 6px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.dcol b{font:800 14px Archivo,sans-serif}
+.dcol span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:18px;max-width:980px}
+.m{display:grid;grid-template-columns:minmax(10em,16em) minmax(0,1fr);gap:16px;align-items:center}
+.lane{display:grid;gap:8px}
+.bar{height:32px;border-radius:6px;display:flex;align-items:center;padding:0 12px;font-weight:700;white-space:nowrap;width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1);background:var(--panel2)}
+.zero{font:900 20px Archivo,sans-serif;color:var(--red);opacity:0;transition:opacity .4s 1.6s}
+.slide.in .bar{width:100%}
+.slide.in .zero{opacity:1}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:700;color:var(--mute);font-size:14px;padding:9px 10px;border-bottom:2px solid var(--red)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.lessons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lessons .card b{font:900 30px/1 Archivo,sans-serif;color:var(--red)}
+.nav{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);border-top:1px solid var(--line);background:var(--bg)}
+.nav button{min-width:46px;min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:20px}
+.dots{display:flex;gap:2px;flex:1;justify-content:center}
+.dots button{width:28px;min-width:28px;min-height:30px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:#e0d4d6;transition:all .3s}
+.dots button[aria-current=true]::after{background:var(--red);width:24px;border-radius:5px}
+.count{font-size:14px;color:var(--mute);white-space:nowrap;min-width:4.5em;text-align:right}
+@media(max-width:900px){.cover{grid-template-columns:minmax(0,1fr)}.cover .stage{min-height:300px}.three,.lessons,.four{grid-template-columns:repeat(2,minmax(0,1fr))}.map,.day,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.three,.lessons{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr) 6.5em}.mrow .mtrack{grid-column:1/3;grid-row:2}.m{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--mute)}.dots{display:none}.nav{justify-content:space-between}.legend{display:none}.stage3,.map{min-height:340px}}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.rise{opacity:1;transform:none}.slide.in .rise{animation:none}.bar,.mfill,.dbar{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<section class="slide cover" aria-label="Title">
+  <div class="txt">
+    <p class="kick rise">Mfantsipim at 150 · MOBA Secretariat</p>
+    <h1 class="rise">Speech Day week: <span>what we delivered</span></h1>
+    <p class="lead rise">A review of 11 to 15 November 2026 across operations, finance, projects, communications and MOBA Connect, with what we take into December.</p>
+    <div class="figs rise" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="fig1"><b data-n="13">13</b><span>car parks on the park-and-ride</span></div>
+      <div class="fig1"><b data-n="7">7</b><span>projects commissioned</span></div>
+      <div class="fig1"><b data-n="6100">6,100</b><span>MOBA Connect registrations</span></div>
+      <div class="fig1"><b data-n="53000">53,000</b><span>GHS in legacy money banked</span></div>
+    </div>
+    <p class="src rise">Secretariat team review, 25 November 2026</p>
+  </div>
+  <div class="stage" id="cover3d"></div>
+</section>
+
+<section class="slide" aria-label="Verdict">
+  <p class="kick rise">The verdict</p>
+  <h2 class="rise">The EC thanked the team for a celebration that will be remembered for years</h2>
+  <div class="three rise">
+    <div class="card"><span class="tag t-ok">What worked</span><h3>The big things ran</h3><p>Transport, parking, feeding and accommodation delivered, seven projects were commissioned, and MOBA Connect passed its target. Pendant and sticker targets were beaten, and all legacy money was banked.</p></div>
+    <div class="card"><span class="tag t-bad">What hurt</span><h3>Late inputs and split instructions</h3><p>Contracts signed days before the week, brochures delivered on Saturday, unclear lines of instruction to vendors, gaps in streaming, and no guards at the car parks.</p></div>
+    <div class="card"><span class="tag t-warn">What we fix</span><h3>Earlier, clearer, written down</h3><p>Sign contracts weeks out, name one instructor per vendor, plan streaming and merchandise before the week, and record every lesson for the next APC.</p></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Wins">
+  <p class="kick rise">Wins across the week</p>
+  <h2 class="rise">Most of the plan delivered, across every team</h2>
+  <div class="figs four rise">
+    <div class="fig1"><b data-n="15">15</b><span>Metro Mass buses, moved live to where demand was</span></div>
+    <div class="fig1"><b data-n="3">3</b><span>days of feeding, everyone fed, food to spare</span></div>
+    <div class="fig1"><b data-n="0">0</b><span>accommodation arrears; EC bills recovered</span></div>
+    <div class="fig1"><b data-n="7">7</b><span>projects commissioned, infirmary, Pato and Roundabout included</span></div>
+    <div class="fig1"><b data-n="6100">6,100</b><span>MOBA Connect registrations, past 6,000</span></div>
+    <div class="fig1"><b data-n="126">126</b><span>pendants sold against 100</span></div>
+    <div class="fig1"><b data-n="525">525</b><span>stickers sold against 500</span></div>
+    <div class="fig1"><b data-n="51">51</b><span>media accreditation tags issued to 38 outlets and groups</span></div>
+  </div>
+  <div class="three rise">
+    <div class="card"><h3>A disciplined Grand Entry</h3><p>Silent convoy from Accra with a police escort the whole way.</p></div>
+    <div class="card"><h3>The VIP freeze held</h3><p>The Vice-President, Asantehene, Oguaamanhen and Ministers were received; only arrival times drifted from the plan.</p></div>
+    <div class="card"><h3>Costs held down</h3><p>Food and accommodation came in under budget, and the fire service was booked for one day but stayed all week.</p></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Scorecard">
+  <p class="kick rise">Scorecard against the 3 November expectations</p>
+  <h2 class="rise">Every team, every expectation. Pick a team.</h2>
+  <div class="tabs rise" role="tablist" id="teams"></div>
+  <div class="rows rise" id="score"></div>
+</section>
+
+<section class="slide" aria-label="The week">
+  <p class="kick rise">The week, day by day</p>
+  <h2 class="rise">Five days, ten events. Tap a day.</h2>
+  <div class="tabs rise" role="tablist" id="days"></div>
+  <div class="day rise" id="dayview"></div>
+</section>
+
+<section class="slide" aria-label="Car parks">
+  <p class="kick rise">Durbar day · park, ride, arrive</p>
+  <h2 class="rise">13 car parks, one gate. Adisadel took far more than planned.</h2>
+  <div class="map rise">
+    <div class="stage3" id="map3d">
+      <div class="legend"><span><i style="background:#3a2f33"></i>Under 1 km, walking distance</span><span><i style="background:#b3121c"></i>Shuttle car park</span><span><i style="background:#c9a24b"></i>School</span></div>
+      <p class="hint">Drag to turn · tap a pin</p>
+    </div>
+    <div class="side">
+      <div class="card" id="info" aria-live="polite"></div>
+      <div class="chips" id="chips" aria-label="Car parks"></div>
+    </div>
+  </div>
+  <p class="src rise">Distances from the school to scale, directions schematic, moving buses illustrative. Source: car park flyer and team review.</p>
+</section>
+
+<section class="slide" aria-label="Finance">
+  <p class="kick rise">Finance and merchandise</p>
+  <h2 class="rise">Small items beat their targets; books and brochures fell short</h2>
+  <div class="two rise">
+    <div class="card"><h3>Sold against target</h3><div class="meter" id="merch"></div><p class="src">Black line = target. Brochures arrived only on Saturday; books had no build-up before the week.</p></div>
+    <div class="card"><h3>Legacy money received, GHS 53,000</h3><div class="days5" id="legacy"></div><p class="src">Every cedi received in Cape Coast was acknowledged and banked.</p></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Projects">
+  <p class="kick rise">Projects and commissioning</p>
+  <h2 class="rise">Seven projects commissioned; four still need closing out</h2>
+  <div class="three rise">
+    <div class="card red"><h3>Commissioned in the week</h3><p>Infirmary complex, Alex A. Dadey Sports Centre, Sesquicentennial Memorial Park, Faithful 8 Monument, ICT lab, Pato and the Roundabout.</p></div>
+    <div class="card"><span class="tag t-warn">Delays on the day</span><h3>Late handover, route changed</h3><p>The contract was signed days before the week, so sites were handed over late. The vendor put the Memorial set-up first, and the MC gave no commentary between sites.</p></div>
+    <div class="card"><span class="tag t-bad">Still open</span><h3>Close-out</h3><p>GNPC ICT centre handover set for 2 to 3 December. GETFund site still under contract review. Infirmary doctors' rota to set up. Lasting water supply for the Garden of Eden plants.</p></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Comms">
+  <p class="kick rise">Communications, media and MOBA Connect</p>
+  <h2 class="rise">The week was heard; streaming and the media vendor need fixing</h2>
+  <div class="figs four rise">
+    <div class="fig1"><b data-n="51">51</b><span>of 70 media tags issued</span></div>
+    <div class="fig1"><b data-n="38">38</b><span>outlets, bloggers and groups</span></div>
+    <div class="fig1"><b>2 of 3</b><span>radio stations done: TW Radio, KPFM</span></div>
+    <div class="fig1"><b data-n="6100">6,100</b><span>MOBA Connect registrations; next target 8,000</span></div>
+  </div>
+  <div class="three rise">
+    <div class="card"><span class="tag t-ok">Worked</span><p>Coverage from the Grand Entry onward. The Oguaa Guide, car park cards, flyers and videos reached members early, and the website went live with Speech Day activities.</p></div>
+    <div class="card"><span class="tag t-bad">Gap</span><p>The pre-planning meeting with the media vendor kept being postponed, so some key events were not streamed, and power losses cut the streams that ran.</p></div>
+    <div class="card"><span class="tag t-warn">To settle</span><p>Payment for bloggers brought in outside the media vendor's list, within the GHS 102,000 Saturday coverage, to be resolved with Limehouse.</p></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Security">
+  <p class="kick rise">Security and emergency cover</p>
+  <h2 class="rise">Gates held; car parks relied on our own marshals</h2>
+  <div class="bars rise">
+    <div class="m"><b>Westec guards planned for the car parks</b><div class="lane"><div class="bar">Planned 35</div><div class="zero">On the day: 0, our marshals stood in, zero theft</div></div></div>
+    <div class="m"><b>Police across gate, venue, VIP corridor, junctions</b><div class="lane"><div class="bar">Planned 45</div><div class="zero">On the day: below plan</div></div></div>
+  </div>
+  <div class="three rise">
+    <div class="card"><h3>Emergency services</h3><p>Ambulance on site all week. Fire service paid for one day and present throughout. Drinks for fainting cases were hard to find on Saturday.</p></div>
+    <div class="card"><h3>Akwaaba Night</h3><p>Checks relaxed around 10 pm and the stadium overcrowded. Guards stayed at the gates, and about 4 vehicles of MOBA 2016 members were robbed.</p></div>
+    <div class="card"><h3>The fix</h3><p>One security contract naming every post, car parks and perimeter included, and no access change on the night without Operations sign-off.</p></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Lessons">
+  <p class="kick rise">Lessons from the team review</p>
+  <h2 class="rise">Eight changes for the next major event</h2>
+  <div class="lessons rise" id="lessons"></div>
+</section>
+
+<section class="slide" aria-label="Next">
+  <p class="kick rise">Next three weeks</p>
+  <h2 class="rise">Close Speech Day out, then deliver December</h2>
+  <div class="scroll rise"><table class="stack"><thead><tr><th>Action</th><th>Owner</th><th>When</th></tr></thead><tbody id="next"></tbody></table></div>
+  <p class="src rise">December also brings the town hall, the EC Council meeting and EC training, guided by the 20-point priority plan.</p>
+</section>
+
+</main>
+<nav class="nav" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">&#8594;</button>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const parks=[
+ {n:1,name:"Kotokuraba Car Park",km:.4,note:"Town car park, a short walk to the school. No issues reported."},
+ {n:2,name:"St. Monica's School",km:.5,note:"About 60 to 70 cars. Strong turnout that helped absorb the overflow."},
+ {n:3,name:"CCMA forecourt",km:.5,note:"Metropolitan Assembly forecourt, secured with the MCE. No issues reported."},
+ {n:4,name:"Zion School",km:.5,note:"Strong turnout that helped absorb the overflow."},
+ {n:5,name:"Jubilee Catholic School",km:.8,note:"A quieter stop. After the first wave its bus was moved to Adisadel."},
+ {n:6,name:"Sab Pub",km:1.3,note:"Sab Highway: strong turnout that helped absorb the overflow."},
+ {n:7,name:"ECG Yard",km:1.3,note:"Shuttle car park. No issues reported."},
+ {n:8,name:"Top Ideas Roofing",km:1.4,note:"Shuttle car park. No issues reported."},
+ {n:9,name:"Chapel Square",km:1.4,note:"Shuttle car park. No issues reported."},
+ {n:10,name:"Adisadel College",km:1.5,star:1},
+ {n:11,name:"NAGRAT",km:2.6,note:"Shuttle car park. No issues reported."},
+ {n:12,name:"Ghana National College",km:3,note:"GNC, about 3 km out, shuttle only. No issues reported."},
+ {n:13,name:"Aggrey Memorial",km:4,note:"The furthest car park, and Wednesday's Grand Entry start point."}
+];
+const teams=[
+ {t:"Operations",who:"Eric Appau, with John Essien",items:[
+  ["Transport and traffic management","Exceeded","ok","15 Metro Mass buses on 13 car parks; coordinators answered within seconds; 5 buses moved to Adisadel; silent convoy; return trip without a complaint."],
+  ["NEC and ES accommodation","Met","ok","Proactive bookings; no arrears; EC members' food bills recovered; one room bill still to collect."],
+  ["Food for students and staff","Met","ok","Three days delivered with numbers cut to save cost. Day one ran to about 7 pm; by day two service was done by 2 pm. Housemasters did not hand out meal cards on day one."],
+  ["Seating: Ebusuapanyin, MEC and ES","Partly met","warn","Extra UCC assistant hired and the VP's seat reserved. EC members had no seats at Akwaaba Night."],
+  ["Seating: committee members","Partly met","warn","Arranged with Eunice's team; seating at Akwaaba Night fell short."],
+  ["Seating: MOBA VIPs, with Kwesi Wilson","Met","ok","VIP list compiled on the morning; Captain Yamoah's missing seat fixed on the spot."],
+  ["Security arrangements","Partly met","warn","Gates held, but no guards at the car parks; our marshals stood in, with zero theft there."],
+  ["Public advertising","Exceeded","ok","Oguaa Guide and video, QR car park cards, the 'Leave the car' flyer, Grand Entry and shuttle videos."],
+  ["Commissioning: Pato, infirmary, Roundabout","Met","ok","All commissioned, seven projects in total, with delays and a route change on the day."]]},
+ {t:"Finance",who:"Richard Tuffour",items:[
+  ["Sell 1,000 books","Not met","bad","58 sold; no build-up before the week."],
+  ["Sell 2,000 brochures","Not met","bad","Brochures arrived only on Saturday morning and afternoon, leaving almost no selling time."],
+  ["Sell 100 pendants","Exceeded","ok","126 sold: 22 before and 104 during the week."],
+  ["Sell 500 flags","Nearly met","warn","481 sold: 17 before and 464 during the week."],
+  ["Sell 500 stickers","Exceeded","ok","525 sold."],
+  ["Strict compliance on team expenditure","Not reported","mute","Not covered in the meeting."],
+  ["Acknowledge all money received in Cape Coast","Met","ok","GHS 53,000 legacy money received over five days, all banked."],
+  ["Achieve 200 legacy contributions","To confirm","mute","GHS 53,000 raised; number of contributors to confirm."],
+  ["Recruit volunteers to sell brochures","Not reported","mute","Not covered in the meeting."]]},
+ {t:"Projects",who:"Kwesi Wilson",items:[
+  ["Complete the GETFund project","Open","bad","Site still under contract and legal review; meeting with the consultant needed."],
+  ["Complete the GNPC project","In progress","warn","ICT centre networking and internet being finished; handover planned for 2 to 3 December."],
+  ["Complete the infirmary","Met","ok","Commissioned; doctors' rota and CPR training being set up."],
+  ["Garden of Eden montage and hoarding","Met","ok","Commissioned; sharp edges to fill and a lasting water supply needed."],
+  ["Invite MOBA VIPs","Met","ok","Done; appreciation letters and Sponsors Cocktail invitations to follow."],
+  ["Radio publicity","Partly met","warn","TW Radio and KPFM done; Radio Central did not happen."],
+  ["Aid GETFund and GNPC commissioning","Partly met","warn","Commissioning held; handovers still open."]]},
+ {t:"Communications",who:"Kwaku Baah",items:[
+  ["Attend and post for every event","Met","ok","Coverage from the Grand Entry onward; 51 of 70 media tags issued across 38 outlets and groups."],
+  ["Comms plan and posting schedule","Not reported","mute","Not covered in the meeting."],
+  ["Support commissioning","Partly met","warn","Pictures taken, but no live commentary or posting during the commissioning."],
+  ["Complete the wall of fame","Not reported","mute","Not covered in the meeting."],
+  ["Plaque distribution","Partly met","warn","Plaques presented; boxes arrived late and unlabelled, and replacements are needed."]]},
+ {t:"MOBA Connect",who:"Nana Tieku Bediako Asare",items:[
+  ["Reach 6,000 registrations","Exceeded","ok","6,100 registrations; next target 8,000."],
+  ["Soft launch the website","Met","ok","Live before the week, with little publicity so far."],
+  ["Website with Speech Day activities","Met","ok","One-stop information for Speech Day; gallery to follow."],
+  ["Akwaaba Night MOBA identification","Partly met","warn","Checks worked at the start; relaxed around 10 pm; some guests used screenshots."]]}
+];
+const days=[
+ {d:"Wed 11",t:"Arrival",ev:[["09:00","Members meet at West Hills Mall, Weija"],["10:00","Escorted convoy leaves Accra"],["14:00","Grand Entry from Aggrey Memorial to the school"]],good:["Silent convoy with a police escort the whole way","Strong flag and merchandise sales at the meeting point"],bad:["Arrived 30 to 60 minutes behind the timetable","West Hills Mall had no formal request; resolved on the spot"]},
+ {d:"Thu 12",t:"Honours",ev:[["09:00","Awards and Prize-Giving, Quadrangle"],["15:00","Commissioning of projects, infirmary included"],["19:30","Hymns Night, Prayer Chapel"]],good:["Every project commissioned; buses carried the Headmaster and guests","Hymns Night ran with no issues"],bad:["Late site handover and a route change; no MC commentary","Food vendor late; day-one service ran to about 7 pm"]},
+ {d:"Fri 13",t:"Celebration",ev:[["10:00","Cadet Parade, Jubilee Park; Roundabout commissioned"],["17:30","Unsung Heroes and fireworks"],["19:00","Akwaaba Night, Robert Mensah Stadium"]],good:["Venues found through the website and location flyers","Roundabout commissioning neatly done"],bad:["Checks relaxed around 10 pm; stadium overcrowded","EC members without seats; about 4 vehicles robbed in the car park"]},
+ {d:"Sat 14",t:"Speech Day",ev:[["09:00","Speech Day Durbar, Alex A. Dadey Sports Centre"],["09:20","VIP freeze to 09:45"],["19:00","Dinner Dance, UCC New Examination Centre"]],good:["VIP freeze held; Vice-President, Asantehene, Oguaamanhen and Ministers received","Park-and-ride worked; return trip without a complaint"],bad:["VIP arrival times did not match the planned window","Start delayed, sound failed for a time; brochures arrived late"]},
+ {d:"Sun 15",t:"Thanksgiving",ev:[["09:00","Memorial and Thanksgiving Service"]],good:["Service finished early","One of the fastest food deliveries of the week"],bad:["None reported"]}
+];
+const merch=[["Pendants",126,100],["Stickers",525,500],["Flags",481,500],["Books",58,1000]];
+const legacy=[["Wed",8700],["Thu",17200],["Fri",13000],["Sat",11000],["Sun",3100]];
+const les=[
+ ["Contracts early","Sign vendor contracts at least four weeks out, so advance parties mobilise a week before."],
+ ["One instructor","Agree in writing who directs each vendor on the day, and escalate gaps to the Executive Secretary at once."],
+ ["Plan the stream","Hold the streaming and media meeting before the week, with a schedule, keys and backup power."],
+ ["Sell before the week","Deliver brochures three days ahead and build momentum for books well before the event."],
+ ["Whole-site security","One contract naming every post: gates, car parks and perimeter."],
+ ["Vendor protocol","Fixed delivery times and one joint, signed count at each food handover."],
+ ["Label and brief","Label plaques by recipient, and brief the MC to commentate when guests cannot see."],
+ ["Write it down","Record every lesson for the next APC, as the Chairman asked."]
+];
+const next=[
+ ["Meet Limehouse on media costs and blogger payments","Kwaku Baah, Richard Tuffour","This week"],
+ ["Hand over the GNPC ICT centre with a staffing and curriculum plan","Kwesi Wilson","2 to 3 Dec"],
+ ["Meet the GETFund consultant on the site and quotation","Kwesi Wilson","Next week"],
+ ["Appreciation letters to VIPs, radio and partners; Sponsors Cocktail invitations","Kwesi Wilson","Before 16 Dec"],
+ ["Replacement and extra plaques","Kwaku Baah","December"],
+ ["Publicise the website and push MOBA Connect to 8,000","Nana Tieku Bediako Asare","December"],
+ ["Collect the last room bill; settle the drivers' allowance","Eric Appau","This week"],
+ ["Lasting water supply for the Garden of Eden","Kwesi Wilson","Next week"]
+];
+
+/* scorecard */
+const tabT=document.getElementById("teams"),sc=document.getElementById("score");
+const showTeam=i=>{
+ [...tabT.children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+ const t=teams[i];
+ sc.innerHTML=t.items.map((r,k)=>`<button class="row" aria-expanded="false" id="exp-${i}-${k}"><span>${esc(r[0])}</span><span class="tag t-${r[2]}">${esc(r[1])}</span><span class="d">${esc(r[3])}</span></button>`).join("");
+ sc.querySelectorAll(".row").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true")));
+ sc.classList.remove("pop");void sc.offsetWidth;sc.classList.add("pop");
+};
+tabT.innerHTML=teams.map((t,i)=>{const met=t.items.filter(r=>r[2]==="ok").length;return `<button class="tab" role="tab" id="team-${i}">${esc(t.t)}<small>${esc(t.who)} · ${met} of ${t.items.length} met</small></button>`;}).join("");
+[...tabT.children].forEach((b,i)=>b.addEventListener("click",()=>showTeam(i)));
+showTeam(0);
+
+/* days */
+const dayTabs=document.getElementById("days"),dayView=document.getElementById("dayview");
+const showDay=i=>{
+ [...dayTabs.children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+ const x=days[i];
+ dayView.innerHTML=`<ul class="times">${x.ev.map(e=>`<li><b>${e[0]}</b><span>${esc(e[1])}</span></li>`).join("")}</ul><div class="two"><div class="card"><span class="tag t-ok">Went well</span>${x.good.map(g=>`<p>${esc(g)}</p>`).join("")}</div><div class="card"><span class="tag t-bad">Went wrong</span>${x.bad.map(g=>`<p>${esc(g)}</p>`).join("")}</div></div>`;
+ dayView.classList.remove("pop");void dayView.offsetWidth;dayView.classList.add("pop");
+};
+dayTabs.innerHTML=days.map((x,i)=>`<button class="tab" role="tab" id="day-${i}">${esc(x.d)} Nov<small>${esc(x.t)}</small></button>`).join("");
+[...dayTabs.children].forEach((b,i)=>b.addEventListener("click",()=>showDay(i)));
+showDay(3);
+
+/* merch + legacy */
+document.getElementById("merch").innerHTML=merch.map(m=>{const top=Math.max(m[1],m[2])*1.08;const ok=m[1]>=m[2];return `<div class="mrow"><b>${esc(m[0])}</b><div class="mtrack"><div class="mfill${ok?" ok":""}" data-w="${(m[1]/top*100).toFixed(1)}"></div><div class="mgoal" style="left:${(m[2]/top*100).toFixed(1)}%"></div></div><span class="mval">${m[1].toLocaleString()} / ${m[2].toLocaleString()}</span></div>`;}).join("");
+const lmax=Math.max(...legacy.map(l=>l[1]));
+document.getElementById("legacy").innerHTML=legacy.map(l=>`<div class="dcol"><b>${(l[1]/1000).toFixed(1)}k</b><div class="dbar" data-h="${(l[1]/lmax*100).toFixed(1)}"></div><span>${l[0]}</span></div>`).join("");
+document.getElementById("lessons").innerHTML=les.map((l,i)=>`<div class="card"><b>${i+1}</b><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div>`).join("");
+document.getElementById("next").innerHTML=next.map(r=>`<tr><td data-l="Action">${esc(r[0])}</td><td data-l="Owner">${esc(r[1])}</td><td data-l="When" style="white-space:nowrap">${esc(r[2])}</td></tr>`).join("");
+
+/* car park panel */
+const info=document.getElementById("info"),chips=document.getElementById("chips");const scenes=[];
+chips.innerHTML=parks.map((p,i)=>`<button class="chip" id="park-${i}" aria-pressed="false">${p.n} · ${esc(p.name)}</button>`).join("");
+const pick=i=>{
+ const p=parks[i];[...chips.children].forEach((c,k)=>c.setAttribute("aria-pressed",k===i));
+ info.innerHTML=p.star?`<span class="tag t-warn">Car park 10 · the main zone in practice</span><h3>Adisadel College · 1.5 km</h3><div class="cmp"><div><span class="src">Forecast</span><b>750 cars</b><span>2 shuttle buses</span></div><div><span class="src">On the day</span><b>Gate to gate</b><span>5 of the 15 buses</span></div></div><p>Members chose the big lot where they felt safest, and buses were moved here from quieter stops after the first wave.</p>`
+ :`<span class="tag ${p.km<1?"t-mute":"t-bad"}">Car park ${p.n} · ${p.km} km</span><h3>${esc(p.name)}</h3><p>${esc(p.note)}</p><p class="src">Tap Adisadel (10) for the main story of the day.</p>`;
+ scenes.forEach(s=>s.select(i));
+};
+[...chips.children].forEach((c,i)=>c.addEventListener("click",()=>pick(i)));
+
+/* 3D scene, light */
+const make=(host,opts)=>{
+ if(!window.THREE)return null;
+ const T=THREE;let W=host.clientWidth||600,H=host.clientHeight||400;
+ const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);r.setClearColor(0x000000,0);
+ host.prepend(r.domElement);
+ const scene=new T.Scene();scene.fog=new T.Fog(0xf6f0f0,40,80);
+ const cam=new T.PerspectiveCamera(40,W/H,.1,200);
+ scene.add(new T.HemisphereLight(0xffffff,0xd9c9cc,.95));
+ const sun=new T.DirectionalLight(0xffffff,.55);sun.position.set(-10,22,8);scene.add(sun);
+ const K=5;
+ const ground=new T.Mesh(new T.CircleGeometry(23,96),new T.MeshStandardMaterial({color:0xefe6e7,roughness:1}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+ const label=(txt,size,col)=>{const c=document.createElement("canvas");c.width=256;c.height=64;const g=c.getContext("2d");g.font=`800 ${size}px Archivo, sans-serif`;g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";g.fillText(txt,128,32);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(4,1,1);return s;};
+ [1,2,3,4].forEach(km=>{const ring=new T.Mesh(new T.RingGeometry(km*K-.05,km*K+.05,128),new T.MeshBasicMaterial({color:0xcdbcc0,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.02;scene.add(ring);const l=label(km+" km",36,"#8a7a7e");l.position.set(0,.4,km*K+.6);scene.add(l);});
+ const walk=new T.Mesh(new T.CircleGeometry(K,64),new T.MeshBasicMaterial({color:0xe4d6d8}));walk.rotation.x=-Math.PI/2;walk.position.y=.01;scene.add(walk);
+ const hill=new T.Mesh(new T.ConeGeometry(2.6,1.4,9),new T.MeshStandardMaterial({color:0x9c7b6e,flatShading:true,roughness:.9}));hill.position.y=.7;scene.add(hill);
+ const blk=(w,h,d,x,z,col)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:col,roughness:.6}));m.position.set(x,1.4+h/2,z);scene.add(m);};
+ blk(1.4,.5,.5,0,-.2,0xffffff);blk(.5,.5,.9,-.6,.3,0xffffff);blk(.4,.8,.4,.35,.25,0xc9a24b);
+ const pole=new T.Mesh(new T.CylinderGeometry(.03,.03,1.4),new T.MeshBasicMaterial({color:0x777777}));pole.position.set(.8,2.1,-.3);scene.add(pole);
+ const flag=new T.Mesh(new T.PlaneGeometry(.55,.32),new T.MeshBasicMaterial({color:0xb3121c,side:T.DoubleSide}));flag.position.set(1.08,2.62,-.3);scene.add(flag);
+ const gate=new T.Vector3(0,1.4,0),pins=[],buses=[];
+ parks.forEach((p,i)=>{
+  const a=i/parks.length*Math.PI*2+.35,R=p.km*K,x=Math.cos(a)*R,z=Math.sin(a)*R,near=p.km<1;
+  const col=near?0x3a2f33:0xb3121c,h=p.star?4.2:1.9;
+  const g=new T.Group();g.position.set(x,0,z);
+  const stem=new T.Mesh(new T.CylinderGeometry(.08,.08,h),new T.MeshBasicMaterial({color:col}));stem.position.y=h/2;g.add(stem);
+  const head=new T.Mesh(new T.SphereGeometry(p.star?.6:.38,20,14),new T.MeshStandardMaterial({color:col,roughness:.4}));head.position.y=h;g.add(head);
+  const base=new T.Mesh(new T.RingGeometry(.35,.55,32),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.35,side:T.DoubleSide}));base.rotation.x=-Math.PI/2;base.position.y=.03;g.add(base);
+  head.userData.i=i;stem.userData.i=i;
+  const tag=label(String(p.n),36,near?"#3a2f33":"#b3121c");tag.position.y=h+.8;tag.scale.set(2.4,.6,1);g.add(tag);
+  scene.add(g);pins.push({head,base,stem,i});
+  const curve=new T.QuadraticBezierCurve3(new T.Vector3(x,.3,z),new T.Vector3(x*.5,2.2+p.km*.6,z*.5),gate);
+  scene.add(new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(48)),new T.LineBasicMaterial({color:p.star?0xd0141f:0xc79aa0,transparent:true,opacity:p.star?.95:.75})));
+  if(!near)for(let k=0;k<(p.star?5:1);k++){const b=new T.Mesh(new T.BoxGeometry(.5,.26,.26),new T.MeshStandardMaterial({color:0x1d1517}));scene.add(b);buses.push({b,curve,o:k/5+i*.13,sp:.05+.012*(i%3)});}
+ });
+ let yaw=.6,drag=null,idle=9,t=0,vis=false,sel=-1;
+ const ray=new T.Raycaster(),ptr=new T.Vector2(),dist=opts.cover?33:31,ht=opts.cover?17:20;
+ const place=()=>{cam.position.set(Math.cos(yaw)*dist,ht,Math.sin(yaw)*dist);cam.lookAt(0,0,0);};
+ if(opts.interactive){
+  const el=r.domElement;
+  el.addEventListener("pointerdown",e=>{drag={x:e.clientX,m:0};idle=0;});
+  addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.m+=Math.abs(dx);drag.x=e.clientX;yaw-=dx*.008;});
+  addEventListener("pointerup",e=>{if(!drag)return;const click=drag.m<6;drag=null;idle=0;if(click&&e.target===el){const b=el.getBoundingClientRect();ptr.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(ptr,cam);const hit=ray.intersectObjects(pins.flatMap(p=>[p.head,p.stem]))[0];if(hit)pick(hit.object.userData.i);}});
+ }
+ const loop=()=>{requestAnimationFrame(loop);if(!vis)return;t+=1/60;if(!drag){idle+=1/60;if(!calm&&idle>3)yaw+=.0016;}place();
+  buses.forEach(x=>{const u=calm?x.o%1:(t*x.sp+x.o)%2,v=u<1?u:2-u;x.b.position.copy(x.curve.getPoint(v));x.b.lookAt(x.curve.getPoint(Math.min(.999,v+.01)));});
+  pins.forEach(p=>{const on=p.i===sel,s=1+(parks[p.i].star&&!calm?Math.sin(t*3)*.18:0);p.base.scale.set(s*(on?1.9:1),s*(on?1.9:1),1);p.head.scale.setScalar(on?1.35:1);});
+  flag.rotation.y=calm?0:Math.sin(t*2)*.25;r.render(scene,cam);};
+ new ResizeObserver(()=>{W=host.clientWidth;H=host.clientHeight;if(!W||!H)return;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();}).observe(host);
+ new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting),{threshold:.05}).observe(host);
+ place();loop();return{select:i=>{sel=i;}};
+};
+const c3=make(document.getElementById("cover3d"),{cover:true});
+const m3=make(document.getElementById("map3d"),{interactive:true});
+if(m3)scenes.push(m3);if(c3)scenes.push(c3);
+if(!m3)document.getElementById("map3d").style.display="none";
+pick(9);
+
+/* nav, entrance, counters, charts */
+const deck=document.getElementById("deck"),slides=[...deck.children],dots=document.getElementById("dots"),count=document.getElementById("count");
+dots.innerHTML=slides.map((s,i)=>`<button aria-label="Slide ${i+1}: ${esc(s.getAttribute("aria-label"))}"></button>`).join("");
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:calm?"auto":"smooth",block:"nearest",inline:"start"});};
+const now=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const countUp=s=>s.querySelectorAll("[data-n]").forEach(b=>{if(b.dataset.done)return;b.dataset.done=1;const to=+b.dataset.n;if(calm||!to){b.textContent=to.toLocaleString();return;}const t0=performance.now();const step=x=>{const k=Math.min(1,(x-t0)/1200),e=1-(1-k)**3;b.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});
+const grow=s=>{s.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");s.querySelectorAll("[data-h]").forEach(e=>e.style.height=e.dataset.h+"%");};
+const mark=()=>{const i=now();[...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===i));count.textContent=`${i+1} / ${slides.length}`;const s=slides[i];if(s&&!s.classList.contains("in")){s.classList.add("in");countUp(s);setTimeout(()=>grow(s),calm?0:250);}};
+[...dots.children].forEach((d,i)=>d.addEventListener("click",()=>go(i)));
+document.getElementById("prev").addEventListener("click",()=>go(now()-1));
+document.getElementById("next").addEventListener("click",()=>go(now()+1));
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(now()+1);}if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(now()-1);}});
+deck.addEventListener("scroll",()=>requestAnimationFrame(mark));
+mark();
+}
+</script>
+</body>
+</html>
